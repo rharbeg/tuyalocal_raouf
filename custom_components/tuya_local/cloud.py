@@ -31,8 +31,8 @@ HUB_CATEGORIES = [
     "wgsxj",  # Gateway camera
     "lyqwg",  # Router
     "bywg",  # IoT edge gateway
-    "zigbee",  # Gateway
-    "wg2",  # Gateway
+    "zigbee",  # Zigbee Gateway
+    "wg2",  # WiFi Gateway
     "dgnzk",  # Multi-function controller
     "videohub",  # Videohub
     "xnwg",  # Virtual gateway
@@ -41,6 +41,10 @@ HUB_CATEGORIES = [
     "gywg",  # Industrial gateway
     "cnwg",  # Energy gateway
     "wnykq",  # Smart IR
+    "gwsc",  # Gateway (alternative code)
+    "ywyg",  # Y WiFi Gateway
+    "wgsc",  # Wireless gateway
+    "yz",  # Zigbee central hub
 ]
 
 
@@ -163,7 +167,12 @@ class Cloud:
                     or not hasattr(device, "local_key")
                 ),
             }
-            _LOGGER.debug("Found device: %s", cloud_device["product_name"])
+            _LOGGER.debug(
+                "Found device: %s (category: %s, is_hub: %s)",
+                cloud_device["product_name"],
+                device.category,
+                cloud_device["is_hub"],
+            )
 
             existing_id = domain_data.get(cloud_device["id"]) if domain_data else None
             existing_uuid = (

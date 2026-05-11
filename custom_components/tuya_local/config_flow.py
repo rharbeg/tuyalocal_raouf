@@ -315,8 +315,12 @@ class ConfigFlowHandler(ConfigFlow, domain=DOMAIN):
             )
             self.__cloud_device["ip"] = ""
             try:
+                # Extract device ID - handle both direct IDs and composite indices (id/node_id)
+                device_id = self.__cloud_device.get("id", "")
+                if "/" in device_id:
+                    device_id = device_id.split("/")[0]
                 local_device = await self.hass.async_add_executor_job(
-                    scan_for_device, self.__cloud_device.get("id")
+                    scan_for_device, device_id
                 )
             except OSError:
                 local_device = {"ip": None, "version": ""}
